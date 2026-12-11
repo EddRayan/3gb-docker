@@ -208,7 +208,10 @@ CREATE TABLE HISTORIQUE_INVENTAIRE (
     DATE_AJOUT            DATE DEFAULT SYSDATE NOT NULL,
     ID_ALBUM              NUMBER NOT NULL,
     ID_UTILISATEUR        NUMBER NOT NULL,
-    CONSTRAINT historique_inventaire_pk PRIMARY KEY (id_action_inventaire)
+    CONSTRAINT historique_inventaire_pk PRIMARY KEY (id_action_inventaire),
+    CONSTRAINT historique_inventaire_uk
+    UNIQUE (DATE_AJOUT, ID_UTILISATEUR, ID_ALBUM)
+   
 );
 
 CREATE TABLE UTILISATEURS (
@@ -286,6 +289,7 @@ ALTER TABLE NOTIFICATION_RETARD ADD CONSTRAINT notif_emprunt_fk FOREIGN KEY (id_
 
 -- Contraintes UNIQUE (au moins une par table avec TAPI, cas 409)
 ALTER TABLE GENRE_MUSICAL ADD CONSTRAINT genre_musical_nom_uk UNIQUE (nom_genre);
+ALTER TABLE HISTORIQUE_INVENTAIRE ADD CONSTRAINT historique_inventaire_uk UNIQUE (date_ajout, id_album);
 ALTER TABLE ALBUM ADD CONSTRAINT album_titre_artiste_uk UNIQUE (titre, artiste);
 ALTER TABLE DROIT ADD CONSTRAINT droit_nom_uk UNIQUE (nom_droit);
 ALTER TABLE UTILISATEURS ADD CONSTRAINT utilisateurs_courriel_uk UNIQUE (courriel);
